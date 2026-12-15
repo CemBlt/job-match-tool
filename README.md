@@ -1,0 +1,3 @@
+# Job Match Tool
+
+Job Match Tool collects requirements and salary data from junior .NET job listings (and developer salary surveys, defaulting to the last 12 months) and compares them with a developer's profile. It shows which requirements the developer already meets, which skills are missing, and what salary range is realistic for that profile. The project is built with C#, ASP.NET Core Web API and Entity Framework Core, and it grows step by step to cover what junior backend roles ask for: REST APIs, SQL, JWT authentication, xUnit tests, Docker, deployment and a pull request based Git workflow.
