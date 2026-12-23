@@ -32,7 +32,7 @@ Content-Type: application/json
 { "title": "Senior .NET Developer", "company": "Alfa", "city": "İzmir", "salary": 90000, "requirements": ["C#", "Azure"] }
 
 ### İlanı sil
-DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1
+# DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1
 
 ### Bilerek hatalı istek: başlık boş, 400 dönmeli
 POST {{JobMatch.Api_HostAddress}}/api/job-listings
@@ -43,3 +43,7 @@ Content-Type: application/json
 
 ### Olmayan ilan: 404 dönmeli
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/99999
+
+###
+
+GET {{JobMatch.Api_HostAddress}}/api/job-listings/1/requirements

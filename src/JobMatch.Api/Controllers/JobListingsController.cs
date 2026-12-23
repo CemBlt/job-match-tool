@@ -65,4 +65,15 @@ public class JobListingsController : ControllerBase
 
 		return NoContent();
 	}
+    [HttpGet("{id:int}/requirements")]
+    public ActionResult<List<string>> GetRequirements(int id)
+    {
+        var jobListing = _jobListings.FirstOrDefault(j => j.Id == id);
+        if (jobListing is null) return NotFound();
+
+        return Ok(jobListing.Requirements);
+    }
+
+
+
 }
