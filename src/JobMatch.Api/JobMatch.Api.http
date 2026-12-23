@@ -22,43 +22,40 @@ GET {{JobMatch.Api_HostAddress}}/api/job-listings
 
 ###
 
-### Tek ilanı getir
+### Get a job listing
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/1
 
-### İlanı güncelle
+### Update a job listing
 PUT {{JobMatch.Api_HostAddress}}/api/job-listings/1
 Content-Type: application/json
 
 { "title": "Senior .NET Developer", "company": "Alfa", "city": "İzmir", "salary": 90000, "requirements": ["C#", "Azure"] }
 
-### İlanı sil
-# DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1
+### Delete a job listing
+DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1
 
-### Bilerek hatalı istek: başlık boş, 400 dönmeli
+### Invalid request: empty title, expects 400
 POST {{JobMatch.Api_HostAddress}}/api/job-listings
 Content-Type: application/json
-
 { "title": "", "company": "Alfa", "city": "İstanbul", "requirements": ["C#"] }
 
-
-### Olmayan ilan: 404 dönmeli
+### Listing not found, expects 404
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/99999
 
 ###
-
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/1/requirements
 
-### Şehre göre
+### Filter by city
 GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=ankara
 
-### En düşük maaşa göre
+### Filter by minimum salary
 GET {{JobMatch.Api_HostAddress}}/api/job-listings?minSalary=40000
 
-### İkisi birden
+### Filter by city and minimum salary
 GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=istanbul&minSalary=40000
 
-### Uyan ilan yok: boş liste [] dönmeli
+### No matching listings, expects an empty list
 GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=ankara&minSalary=40000
 
-### Hatalı değer: 400 dönmeli
+### Invalid minSalary value, expects 400
 GET {{JobMatch.Api_HostAddress}}/api/job-listings?minSalary=abc

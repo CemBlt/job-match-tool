@@ -10,10 +10,19 @@ public class JobListingsController : ControllerBase
 {
     private static readonly List<JobListing> _jobListings = new();
     private static int _nextId = 1;
+    [HttpGet]
+    public ActionResult<List<JobListing>> GetAll([FromQuery] string? city, [FromQuery] decimal? minSalary)
+    {
+        IEnumerable<JobListing> jobListings = _jobListings;
 
-    //[HttpGet]
-    //public ActionResult<List<JobListing>> GetAll() => Ok(_jobListings);
+        if (city is not null)
+            jobListings = jobListings.Where(j => string.Compare(j.City, city, CultureInfo.GetCultureInfo("tr-TR"), CompareOptions.IgnoreCase) == 0);
 
+        if (minSalary is not null)
+            jobListings = jobListings.Where(j => j.Salary >= minSalary);
+
+        return Ok(jobListings.ToList());
+    }
     [HttpGet("{id:int}")]
     public ActionResult<JobListing> GetById(int id)
     {
@@ -34,7 +43,6 @@ public class JobListingsController : ControllerBase
             City = request.City,
             Salary = request.Salary,
             Requirements = request.Requirements,
-
         };
         _jobListings.Add(jobListing);
 
@@ -74,19 +82,4 @@ public class JobListingsController : ControllerBase
 
         return Ok(jobListing.Requirements);
     }
-
-    [HttpGet]
-    public ActionResult<List<JobListing>> GetAll([FromQuery] string? city, [FromQuery] decimal? minSalary)
-    {
-        IEnumerable<JobListing> jobListings = _jobListings;
-
-        if (city is not null)
-            jobListings = jobListings.Where(j => string.Compare(j.City, city, CultureInfo.GetCultureInfo("tr-TR"), CompareOptions.IgnoreCase) == 0);
-
-        if (minSalary is not null)
-            jobListings = jobListings.Where(j => j.Salary >= minSalary);
-
-        return Ok(jobListings.ToList());
-    }
-
 }
