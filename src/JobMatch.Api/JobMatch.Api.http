@@ -4,8 +4,42 @@ GET {{JobMatch.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
+POST {{JobMatch.Api_HostAddress}}/api/job-listings
+Content-Type: application/json
 
-GET {{JobMatch.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{ "title": "Junior .NET Developer", "company": "Alfa", "city": "İstanbul", "salary": 48000, "requirements": ["C#", "SQL"] }
 
 ###
+
+POST {{JobMatch.Api_HostAddress}}/api/job-listings
+Content-Type: application/json
+
+{ "title": "Backend Developer", "company": "Beta", "city": "Ankara", "requirements": ["C#", "Docker"] }
+
+###
+
+GET {{JobMatch.Api_HostAddress}}/api/job-listings
+
+###
+
+### Tek ilanı getir
+GET {{JobMatch.Api_HostAddress}}/api/job-listings/1
+
+### İlanı güncelle
+PUT {{JobMatch.Api_HostAddress}}/api/job-listings/1
+Content-Type: application/json
+
+{ "title": "Senior .NET Developer", "company": "Alfa", "city": "İzmir", "salary": 90000, "requirements": ["C#", "Azure"] }
+
+### İlanı sil
+DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1
+
+### Bilerek hatalı istek: başlık boş, 400 dönmeli
+POST {{JobMatch.Api_HostAddress}}/api/job-listings
+Content-Type: application/json
+
+{ "title": "", "company": "Alfa", "city": "İstanbul", "requirements": ["C#"] }
+
+
+### Olmayan ilan: 404 dönmeli
+GET {{JobMatch.Api_HostAddress}}/api/job-listings/99999
