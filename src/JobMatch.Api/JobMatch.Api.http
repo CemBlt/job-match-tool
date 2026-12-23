@@ -47,3 +47,18 @@ GET {{JobMatch.Api_HostAddress}}/api/job-listings/99999
 ###
 
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/1/requirements
+
+### Şehre göre
+GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=ankara
+
+### En düşük maaşa göre
+GET {{JobMatch.Api_HostAddress}}/api/job-listings?minSalary=40000
+
+### İkisi birden
+GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=istanbul&minSalary=40000
+
+### Uyan ilan yok: boş liste [] dönmeli
+GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=ankara&minSalary=40000
+
+### Hatalı değer: 400 dönmeli
+GET {{JobMatch.Api_HostAddress}}/api/job-listings?minSalary=abc
