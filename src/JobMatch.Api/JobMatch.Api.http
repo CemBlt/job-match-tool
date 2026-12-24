@@ -1,48 +1,28 @@
 @JobMatch.Api_HostAddress = http://localhost:5203
 
+### Get the OpenAPI document
 GET {{JobMatch.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
+### Create a job listing
 POST {{JobMatch.Api_HostAddress}}/api/job-listings
 Content-Type: application/json
 
 { "title": "Junior .NET Developer", "company": "Alfa", "city": "İstanbul", "salary": 48000, "requirements": ["C#", "SQL"] }
 
-###
-
+### Create a job listing without salary
 POST {{JobMatch.Api_HostAddress}}/api/job-listings
 Content-Type: application/json
 
 { "title": "Backend Developer", "company": "Beta", "city": "Ankara", "requirements": ["C#", "Docker"] }
 
-###
-
+### Get all job listings
 GET {{JobMatch.Api_HostAddress}}/api/job-listings
-
-###
 
 ### Get a job listing
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/1
 
-### Update a job listing
-PUT {{JobMatch.Api_HostAddress}}/api/job-listings/1
-Content-Type: application/json
-
-{ "title": "Senior .NET Developer", "company": "Alfa", "city": "İzmir", "salary": 90000, "requirements": ["C#", "Azure"] }
-
-### Delete a job listing
-DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1
-
-### Invalid request: empty title, expects 400
-POST {{JobMatch.Api_HostAddress}}/api/job-listings
-Content-Type: application/json
-{ "title": "", "company": "Alfa", "city": "İstanbul", "requirements": ["C#"] }
-
-### Listing not found, expects 404
-GET {{JobMatch.Api_HostAddress}}/api/job-listings/99999
-
-###
+### Get requirements of a job listing
 GET {{JobMatch.Api_HostAddress}}/api/job-listings/1/requirements
 
 ### Filter by city
@@ -59,3 +39,21 @@ GET {{JobMatch.Api_HostAddress}}/api/job-listings?city=ankara&minSalary=40000
 
 ### Invalid minSalary value, expects 400
 GET {{JobMatch.Api_HostAddress}}/api/job-listings?minSalary=abc
+
+### Invalid request: empty title, expects 400
+POST {{JobMatch.Api_HostAddress}}/api/job-listings
+Content-Type: application/json
+
+{ "title": "", "company": "Alfa", "city": "İstanbul", "requirements": ["C#"] }
+
+### Listing not found, expects 404
+GET {{JobMatch.Api_HostAddress}}/api/job-listings/99999
+
+### Update a job listing
+PUT {{JobMatch.Api_HostAddress}}/api/job-listings/1
+Content-Type: application/json
+
+{ "title": "Senior .NET Developer", "company": "Alfa", "city": "İzmir", "salary": 90000, "requirements": ["C#", "Azure"] }
+
+### Delete a job listing
+DELETE {{JobMatch.Api_HostAddress}}/api/job-listings/1

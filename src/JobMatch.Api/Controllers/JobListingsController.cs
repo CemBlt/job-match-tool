@@ -10,6 +10,7 @@ public class JobListingsController : ControllerBase
 {
     private static readonly List<JobListing> _jobListings = new();
     private static int _nextId = 1;
+
     [HttpGet]
     public ActionResult<List<JobListing>> GetAll([FromQuery] string? city, [FromQuery] decimal? minSalary)
     {
@@ -23,6 +24,7 @@ public class JobListingsController : ControllerBase
 
         return Ok(jobListings.ToList());
     }
+
     [HttpGet("{id:int}")]
     public ActionResult<JobListing> GetById(int id)
     {
@@ -74,6 +76,7 @@ public class JobListingsController : ControllerBase
 
         return NoContent();
     }
+
     [HttpGet("{id:int}/requirements")]
     public ActionResult<List<string>> GetRequirements(int id)
     {
